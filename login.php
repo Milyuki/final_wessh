@@ -20,6 +20,59 @@
     <!-- Custom styles for this template-->
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
 
+    <style>
+        @media (max-width: 768px) {
+            .card {
+                margin: 1rem;
+            }
+
+            .p-5 {
+                padding: 2rem !important;
+            }
+
+            .h4 {
+                font-size: 1.5rem !important;
+            }
+
+            .btn-user {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .form-control-user {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .p-5 {
+                padding: 1.5rem !important;
+            }
+
+            .h4 {
+                font-size: 1.3rem !important;
+            }
+
+            .btn-user {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.8rem;
+            }
+
+            .form-control-user {
+                font-size: 0.8rem;
+            }
+
+            .bg-login-image {
+                display: none;
+            }
+
+            .col-lg-6 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+
 </head>
 
 <body class="bg-gradient-primary">

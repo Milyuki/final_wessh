@@ -129,7 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </div>
         <?php endif; ?>
 
-        <div class="card o-hidden border-0 shadow-lg">
+        <div class="card o-hidden border-0 shadow-lg my-5">
             <div class="card-body p-5">
                 <div class="text-center">
                     <h1 class="h4 text-gray-900 mb-4">Create a Student Account for WESSH!</h1>

@@ -115,6 +115,64 @@ if (!$enrollment) {
             width: 1.25em;
             text-align: center;
         }
+
+        @media (max-width: 768px) {
+            .container-fluid {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .h3 {
+                font-size: 1.5rem !important;
+            }
+
+            .card-body {
+                padding: 1rem;
+            }
+
+            .table-responsive {
+                font-size: 0.8rem;
+            }
+
+            .table th, .table td {
+                padding: 0.5rem;
+            }
+
+            .sidebar {
+                width: 250px !important;
+            }
+
+            #sidebarToggleTop {
+                display: block;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .h3 {
+                font-size: 1.3rem !important;
+            }
+
+            .card-body {
+                padding: 0.75rem;
+            }
+
+            .table-responsive {
+                font-size: 0.7rem;
+            }
+
+            .table th, .table td {
+                padding: 0.3rem;
+            }
+
+            .btn {
+                font-size: 0.8rem;
+                padding: 0.5rem 0.75rem;
+            }
+
+            .fas {
+                font-size: 1rem;
+            }
+        }
     </style>
 </head>
 
@@ -254,17 +312,17 @@ if (!$enrollment) {
                             </div>
 
                             <?php if ($enrollment_status === 'Not Started'): ?>
-                                <div class="card shadow mb-4 border-left-warning">
-                                    <div class="card-header py-3">
-                                        <h6 class="m-0 font-weight-bold text-warning">Start Enrollment</h6>
+                                    <div class="card shadow mb-4 border-left-warning">
+                                        <div class="card-header py-3">
+                                            <h6 class="m-0 font-weight-bold text-warning">Start Enrollment</h6>
+                                        </div>
+                                        <div class="card-body text-center">
+                                            <p>You haven't started yet.</p>
+                                            <a href="../enroll.php" class="btn btn-warning btn-block">
+                                                <i class="fas fa-edit fa-fw mr-2"></i>Start Enrollment
+                                            </a>
+                                        </div>
                                     </div>
-                                    <div class="card-body text-center">
-                                        <p>You haven't started yet.</p>
-                                        <a href="../enroll.php" class="btn btn-warning btn-block">
-                                            <i class="fas fa-edit fa-fw mr-2"></i>Start Enrollment
-                                        </a>
-                                    </div>
-                                </div>
                             <?php endif; ?>
                         </div>
 
@@ -275,36 +333,36 @@ if (!$enrollment) {
                                 </div>
                                 <div class="card-body">
                                     <?php if (empty($schedules)): ?>
-                                        <?php echo $enrollment_status === 'Not Started' ? '<p>Not Yet Enrolled</p>' : '<p>No Class Schedule yet</p>'; ?>
+                                            <?php echo $enrollment_status === 'Not Started' ? '<p>Not Yet Enrolled</p>' : '<p>No Class Schedule yet</p>'; ?>
                                     <?php else: ?>
-                                        <div class="table-responsive">
-                                            <table class="table table-bordered" width="100%" cellspacing="0">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Subject</th>
-                                                        <th>Teacher</th>
-                                                        <th>Day</th>
-                                                        <th>Time</th>
-                                                        <th>Room</th>
-                                                        <th>Block</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <?php foreach ($schedules as $sched): ?>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered" width="100%" cellspacing="0">
+                                                    <thead>
                                                         <tr>
-                                                            <td><?php echo htmlspecialchars($sched['subject_code']); ?></td>
-                                                            <td><?php echo htmlspecialchars(($sched['teacher_first'] ?? 'Unknown') . ' ' . ($sched['teacher_last'] ?? 'Teacher')); ?>
-                                                            </td>
-                                                            <td><?php echo htmlspecialchars($sched['day']); ?></td>
-                                                            <td><?php echo htmlspecialchars(($sched['start_time'] ?? 'TBA') . ' - ' . ($sched['end_time'] ?? 'TBA')); ?>
-                                                            </td>
-                                                            <td><?php echo htmlspecialchars($sched['room'] ?? 'TBA'); ?></td>
-                                                            <td><?php echo htmlspecialchars($sched['block_name']); ?></td>
+                                                            <th>Subject</th>
+                                                            <th>Teacher</th>
+                                                            <th>Day</th>
+                                                            <th>Time</th>
+                                                            <th>Room</th>
+                                                            <th>Block</th>
                                                         </tr>
-                                                    <?php endforeach; ?>
-                                                </tbody>
-                                            </table>
-                                        </div>
+                                                    </thead>
+                                                    <tbody>
+                                                        <?php foreach ($schedules as $sched): ?>
+                                                                <tr>
+                                                                    <td><?php echo htmlspecialchars($sched['subject_code']); ?></td>
+                                                                    <td><?php echo htmlspecialchars(($sched['teacher_first'] ?? 'Unknown') . ' ' . ($sched['teacher_last'] ?? 'Teacher')); ?>
+                                                                    </td>
+                                                                    <td><?php echo htmlspecialchars($sched['day']); ?></td>
+                                                                    <td><?php echo htmlspecialchars(($sched['start_time'] ?? 'TBA') . ' - ' . ($sched['end_time'] ?? 'TBA')); ?>
+                                                                    </td>
+                                                                    <td><?php echo htmlspecialchars($sched['room'] ?? 'TBA'); ?></td>
+                                                                    <td><?php echo htmlspecialchars($sched['block_name']); ?></td>
+                                                                </tr>
+                                                        <?php endforeach; ?>
+                                                    </tbody>
+                                                </table>
+                                            </div>
                                     <?php endif; ?>
                                 </div>
                             </div>

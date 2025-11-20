@@ -55,6 +55,45 @@
                             .hero .lead {
                                 font-size: 1rem !important;
                             }
+
+                            .navbar-brand {
+                                font-size: 1.2rem;
+                            }
+
+                            .features .col-12 {
+                                margin-bottom: 2rem;
+                            }
+
+                            .cta .btn {
+                                width: 100%;
+                                margin-bottom: 0.5rem;
+                            }
+                        }
+
+                        @media (max-width: 576px) {
+                            .hero h1 {
+                                font-size: 1.8rem !important;
+                            }
+
+                            .hero .lead {
+                                font-size: 0.9rem !important;
+                            }
+
+                            .features h5 {
+                                font-size: 1.1rem;
+                            }
+
+                            .features p {
+                                font-size: 0.9rem;
+                            }
+
+                            .cta h2 {
+                                font-size: 1.5rem;
+                            }
+
+                            .cta p {
+                                font-size: 0.9rem;
+                            }
                         }
                     </style>
                     <h1 class="display-4 fw-bold text-primary">Welcome to WESSH</h1>
